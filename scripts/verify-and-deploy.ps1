@@ -84,10 +84,9 @@ if ($VerifyOnly) {
 }
 
 Write-Host "=== [2/2] Deploying Clean NML Mod Folder to WorldBox ===" -ForegroundColor Cyan
-if (Test-Path $TargetModDir) {
-    Remove-Item -Path $TargetModDir -Recurse -Force
+if (-not (Test-Path $TargetModDir)) {
+    New-Item -ItemType Directory -Path $TargetModDir -Force | Out-Null
 }
-New-Item -ItemType Directory -Path $TargetModDir -Force | Out-Null
 Copy-Item -Path (Join-Path $ModSourceDir "*") -Destination $TargetModDir -Recurse -Force
 
 Write-Host "Deployed cleanly to: $TargetModDir" -ForegroundColor Green

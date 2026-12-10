@@ -38,8 +38,9 @@ worldbox-community-bugfix-patch/
    This compiles `Mod/Code/**/*.cs` in-memory against WorldBox's exact managed assemblies and copies a clean, `.git`-free `Mod/` folder to `D:\SteamLibrary\steamapps\common\worldbox\Mods\CommunityBugfixPatch`.
 3. **In-Game Test**: Launch WorldBox (Experimental Mode ON) and check `C:\Users\user\AppData\LocalLow\mkarpenko\WorldBox\Player.log` for `[Community Mod Bugfix & Compat Patch]`.
 
-## Upstream Credits
+## Upstream Credits & Acknowledgements
 
 - **Lapis0x0** — [外交大修 Diplomacy Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3817246294)
 - **Rough_Sheriff42** — [Walls & Sieges](https://steamcommunity.com/sharedfiles/filedetails/?id=3827596767)
 - **algapriahmed7** — [Fantasy Realms](https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002)
+- **Google Gemini (Antigravity)** — Root-cause log/IL forensics, Harmony runtime patch implementation, and bilingual technical documentation with **SeaKaByt**

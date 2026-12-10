@@ -16,6 +16,10 @@ Full credit and thanks go to the original mod authors for creating these awesome
 2. **[Walls & Sieges](https://steamcommunity.com/sharedfiles/filedetails/?id=3827596767)** by **Rough_Sheriff42**
 3. **[Fantasy Realms](https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002)** by **algapriahmed7**
 
+### Source Code & AI Attribution
+- **GitHub Repository:** [SeaKaByt/worldbox-community-bugfix-patch](https://github.com/SeaKaByt/worldbox-community-bugfix-patch)
+- **Tooling Credit:** Root-cause analysis, IL inspection, Harmony patch code, and bilingual documentation co-authored by **SeaKaByt** & **Google Gemini** (via Google Antigravity).
+
 ---
 
 ## Detailed Technical Changelog (`v0.1.0`)

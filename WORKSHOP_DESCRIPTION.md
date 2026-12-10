@@ -31,6 +31,13 @@ Huge thanks and full credit to the original mod authors for their incredible wor
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002][b]Fantasy Realms[/b][/url] — by [b]algapriahmed7[/b]
 [/list]
 
+[b]Open-Source Repository & AI Credit / 开源仓库与工具致谢[/b]:
+[list]
+[*]GitHub: [url=https://github.com/SeaKaByt/worldbox-community-bugfix-patch]https://github.com/SeaKaByt/worldbox-community-bugfix-patch[/url]
+[*]Root-cause analysis, Harmony runtime patches, and bilingual documentation co-developed with [b]Google Gemini[/b] (Google Antigravity).
+错误根因排查、Harmony 运行时补丁代码与双语技术文档由 [b]SeaKaByt[/b] 结合 [b]Google Gemini[/b] (Google Antigravity) 协作完成。
+[/list]
+
 [hr][/hr]
 
 [h2]What Was Fixed? (Technical Details) / 修复详情与技术根因[/h2]

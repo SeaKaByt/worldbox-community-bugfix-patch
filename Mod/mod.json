@@ -3,7 +3,8 @@
   "GUID": "seakabyt_community_bugfix_patch",
   "author": "SeaKaByt",
   "version": "0.1.0",
-  "description": "Runtime Harmony bugfixes & cross-mod compatibility patches for popular WorldBox mods (Diplomacy Overhaul, Walls & Sieges, Fantasy Realms).\nFull credit to original mod authors: Lapis0x0, Rough_Sheriff42, algapriahmed7.",
+  "description": "Runtime Harmony bugfixes & cross-mod compatibility patches for popular WorldBox mods (Diplomacy Overhaul, Walls & Sieges, Fantasy Realms).\nFull credit to original mod authors: Lapis0x0, Rough_Sheriff42, algapriahmed7. Diagnosed & built with Google Gemini.",
+  "RepoUrl": "https://github.com/SeaKaByt/worldbox-community-bugfix-patch",
   "targetGameBuild": 719,
   "UsePublicizedAssembly": true,
   "iconPath": "icon.png",
@@ -14,6 +15,11 @@
     "ALGAPRIAHMED7_MEDIEVALFANTASYEXPANSION"
   ],
   "IncompatibleWith": [],
+  "ai_attribution": "ai_assisted",
+  "ai_check_code": true,
+  "ai_check_art": false,
+  "ai_check_translation": true,
+  "ai_check_audio": false,
   "tags": [
     "Gameplay",
     "Civilizations",
