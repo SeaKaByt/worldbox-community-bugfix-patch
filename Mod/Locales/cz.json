@@ -1,7 +1,7 @@
 {
   "cbpatch_fixes": "错误修复与模组兼容补丁",
-  "cbpatch_dead_kingdom_buildings": "BUG-001：亡国残留建筑空指针守卫",
-  "cbpatch_dead_kingdom_buildings Description": "在 ChunkObjectContainer.addBuilding 读取王国 ID 前，自动将引用已销毁王国（kingdom.data == null）的残留建筑移交给废墟（ruins）。消除红字报错弹窗，并保住《外交大修》与《Walls & Sieges》同开时的区块建筑性能优化（sim_zones_buildings）。",
+  "cbpatch_dead_kingdom_buildings": "BUG-001 & BUG-003：亡国/无主残留建筑空指针守卫",
+  "cbpatch_dead_kingdom_buildings Description": "在 ChunkObjectContainer.addBuilding 与 WildKingdomsManager.updateDirtyBuildings 执行前，自动将无王国或已销毁王国（kingdom == null / kingdom.data == null）的残留建筑移交给废墟（ruins）。消除红字报错弹窗，并保住《外交大修》的 sim_zones_buildings 与 wild_buildings_lazy 性能优化。",
   "cbpatch_fantasy_realms_roster": "BUG-002：《Fantasy Realms》阵亡冒险者名册守卫",
   "cbpatch_fantasy_realms_roster Description": "自动清理 AdventurerSystem.RosterOf(City) 缓存名册中刚阵亡/已销毁的角色，并为 GuildServicesSystem.GuildOf 提供空指针兜底，修复猎人公会巡逻与盗贼公会劫掠导致的城市公会服务中断。",
   "cbpatch_diagnostics": "诊断与日志",

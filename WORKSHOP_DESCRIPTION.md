@@ -59,4 +59,11 @@ Huge thanks and full credit to the original mod authors for their incredible wor
 [*][b]Fix / 修复方案[/b]: Attaches a Harmony `Postfix` on `AdventurerSystem.RosterOf(City)` to prune dead/disposed actors (`hero == null || hero.data == null || !hero.isAlive()`) in-place, plus defense-in-depth null guards on `GuildServicesSystem.GuildOf(Actor)` and `AdventurerSystem.Level(Actor)`.
 对 `AdventurerSystem.RosterOf(City)` 挂载 Harmony `Postfix` 原地清理已阵亡/已销毁的角色引用，同时对 `GuildOf` 与 `Level` 增加空指针兜底保护，一次修复全部关联系统。
 [/list]
+[h3]3. [BUG-003] Null-Kingdom Building Crash in WildKingdomsManager (v0.1.1 — Diplomacy Overhaul `wild_buildings_lazy`)[/h3]
+[list]
+[*][b]Symptom / 现象[/b]: Red error popup (`[外交大修] 性能优化 wild_buildings_lazy 出错`) with `NullReferenceException at WildKingdomsManager.updateDirtyBuildings() [0x00027]`, disabling *Diplomacy Overhaul*'s lazy wild-building optimization.
+触发 `[外交大修] 性能优化 wild_buildings_lazy 出错` 红字弹窗（`WildKingdomsManager.updateDirtyBuildings` 空指针），被迫关闭野生建筑懒加载优化。
+[*][b]Root Cause & Fix / 根因与修复[/b]: Vanilla `WildKingdomsManager.updateDirtyBuildings()` reads `b.kingdom.wild` without checking `b.kingdom != null`. Our `v0.1.1` Harmony `Prefix` safely rescues any live building with `kingdom == null || kingdom.data == null` to `ruins` before reading `kingdom.wild`, keeping `wild_buildings_lazy` active with zero crashes.
+原版 `WildKingdomsManager.updateDirtyBuildings()` 遍历建筑时直接读 `b.kingdom.wild` 而未判空。`v0.1.1` 新增 Harmony `Prefix`，在读取 `kingdom.wild` 前先将无王国/亡国残留建筑安全移交 `ruins`，保住《外交大修》的 `wild_buildings_lazy` 优化不再报错。
+[/list]
 ```

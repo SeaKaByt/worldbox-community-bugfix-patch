@@ -22,7 +22,18 @@ Full credit and thanks go to the original mod authors for creating these awesome
 
 ---
 
-## Detailed Technical Changelog (`v0.1.0`)
+## Detailed Technical Changelog
+
+### `v0.1.1`
+
+#### `BUG-003` — Null-Kingdom Building Crash in `WildKingdomsManager.updateDirtyBuildings` (*Diplomacy Overhaul* `wild_buildings_lazy`)
+- **Symptom:** Red error popup (`[外交大修] 性能优化 wild_buildings_lazy 出错，已关闭这一项，改用原版逻辑：System.NullReferenceException at WildKingdomsManager.updateDirtyBuildings() [0x00027] <- DiplomacyOverhaul.Perf.WildBuildings.Ensure()`), permanently disabling *Diplomacy Overhaul*'s lazy wild-building rebuild optimization for the session.
+- **Root Cause:** Vanilla `WildKingdomsManager.updateDirtyBuildings()` iterates all live buildings (`World.world.buildings`) and directly reads `b.kingdom.wild` without checking `b.kingdom != null`. If any mod leaves a live building with `b.kingdom == null` before dirty-chunk checks run, `WildKingdomsManager.updateDirtyBuildings()` throws `NullReferenceException` when triggered by *Diplomacy Overhaul*'s `WildBuildings.Ensure()`.
+- **Fix (`DeadKingdomBuildingPatch.UpdateDirtyWildBuildingsPrefix`):** Replaces `WildKingdomsManager.updateDirtyBuildings()` with a safe index loop over `World.world.buildings.getSimpleList()` that rescues any live building with `kingdom == null || kingdom.data == null` to `"ruins"` before reading `kingdom.wild`. Keeps *Diplomacy Overhaul*'s `wild_buildings_lazy` optimization active with zero red error popups.
+
+---
+
+### `v0.1.0`
 
 ### `BUG-001` — Orphan Dead-Kingdom Building Crash (*Diplomacy Overhaul* × *Walls & Sieges*)
 - **Symptom:** Red error popup (`[外交大修] 性能优化 sim_zones_buildings 出错，已关闭这一项，改用原版逻辑：System.NullReferenceException at CoreSystemObject.getID() <- ChunkObjectContainer.addBuilding`), permanently disabling *Diplomacy Overhaul*'s `sim_zones_buildings` chunk-building optimization for the rest of the session whenever a kingdom collapses and leaves an orphan structure behind.

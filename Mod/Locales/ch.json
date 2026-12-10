@@ -1,7 +1,7 @@
 {
   "cbpatch_fixes": "錯誤修復與模組相容補丁",
-  "cbpatch_dead_kingdom_buildings": "BUG-001：亡國殘留建築空指標守衛",
-  "cbpatch_dead_kingdom_buildings Description": "在 ChunkObjectContainer.addBuilding 讀取王國 ID 前，自動將引用已銷毀王國（kingdom.data == null）的殘留建築移交給廢墟（ruins）。消除紅字報錯視窗，並保住《外交大修》與《Walls & Sieges》同開時的區塊建築效能最佳化（sim_zones_buildings）。",
+  "cbpatch_dead_kingdom_buildings": "BUG-001 & BUG-003：亡國/無主殘留建築空指標守衛",
+  "cbpatch_dead_kingdom_buildings Description": "在 ChunkObjectContainer.addBuilding 與 WildKingdomsManager.updateDirtyBuildings 執行前，自動將無王國或已銷毀王國（kingdom == null / kingdom.data == null）的殘留建築移交給廢墟（ruins）。消除紅字報錯視窗，並保住《外交大修》的 sim_zones_buildings 與 wild_buildings_lazy 效能最佳化。",
   "cbpatch_fantasy_realms_roster": "BUG-002：《Fantasy Realms》陣亡冒險者名冊守衛",
   "cbpatch_fantasy_realms_roster Description": "自動清理 AdventurerSystem.RosterOf(City) 快取名冊中剛陣亡/已銷毀的角色，並為 GuildServicesSystem.GuildOf 提供空指標保護，修復獵人公會巡邏與盜賊公會劫掠導致的城市公會服務中斷。",
   "cbpatch_diagnostics": "診斷與日誌",
