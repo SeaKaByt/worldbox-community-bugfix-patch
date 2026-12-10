@@ -20,9 +20,8 @@
   "ai_check_art": false,
   "ai_check_translation": true,
   "ai_check_audio": false,
+  "steam_id": 3853880329,
   "tags": [
-    "Gameplay",
-    "Civilizations",
-    "Buildings"
+    "Library / API"
   ]
 }

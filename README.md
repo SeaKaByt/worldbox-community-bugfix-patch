@@ -2,6 +2,8 @@
 
 Standalone **NeoModLoader (NML)** Harmony runtime patch mod for *WorldBox - God Simulator* (`0.51.2` / `build-719`), authored by **SeaKaByt**.
 
+- **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3853880329
+
 ## Repository Structure
 
 ```text
