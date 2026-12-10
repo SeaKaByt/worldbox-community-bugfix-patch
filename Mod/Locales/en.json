@@ -1,0 +1,10 @@
+{
+  "cbpatch_fixes": "Bugfixes & Compatibility Patches",
+  "cbpatch_dead_kingdom_buildings": "BUG-001: Orphan Dead-Kingdom Building Guard",
+  "cbpatch_dead_kingdom_buildings Description": "Reassigns orphan buildings of destroyed kingdoms (kingdom.data == null) to 'ruins' before ChunkObjectContainer.addBuilding runs. Prevents NullReferenceException popups and keeps Diplomacy Overhaul's sim_zones_buildings optimization active alongside Walls & Sieges.",
+  "cbpatch_fantasy_realms_roster": "BUG-002: Fantasy Realms Dead-Adventurer Roster Guard",
+  "cbpatch_fantasy_realms_roster Description": "Prunes recently deceased/disposed adventurers from AdventurerSystem.RosterOf(City) and guards GuildServicesSystem.GuildOf(Actor), preventing NullReferenceExceptions in Hunter Guild patrols and Thieves Guild heists.",
+  "cbpatch_diagnostics": "Diagnostics",
+  "cbpatch_verbose_log": "Verbose Rescue Logging",
+  "cbpatch_verbose_log Description": "Logs every rescued orphan building or pruned dead adventurer entry to Player.log (when off, only the first few rescues are logged)."
+}

@@ -1,0 +1,24 @@
+{
+  "cbpatch_fixes": [
+    {
+      "Id": "cbpatch_dead_kingdom_buildings",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/iconBuildings",
+      "BoolVal": true
+    },
+    {
+      "Id": "cbpatch_fantasy_realms_roster",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/iconKings",
+      "BoolVal": true
+    }
+  ],
+  "cbpatch_diagnostics": [
+    {
+      "Id": "cbpatch_verbose_log",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/iconDebug",
+      "BoolVal": false
+    }
+  ]
+}

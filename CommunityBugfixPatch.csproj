@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Keep IDE build outputs strictly outside Mod/ so NML never sees obj/*.cs or precompiled DLLs -->
+    <BaseIntermediateOutputPath>.build\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>.build\bin\</BaseOutputPath>
+    <WorldBoxDir Condition="'$(WorldBoxDir)' == ''">D:\SteamLibrary\steamapps\common\worldbox</WorldBoxDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Mod\Code\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NeoModLoader">
+      <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NeoModLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NML\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

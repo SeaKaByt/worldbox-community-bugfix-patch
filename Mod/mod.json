@@ -1,0 +1,22 @@
+{
+  "name": "Community Mod Bugfix & Compat Patch",
+  "GUID": "seakabyt_community_bugfix_patch",
+  "author": "SeaKaByt",
+  "version": "0.1.0",
+  "description": "Runtime Harmony bugfixes & cross-mod compatibility patches for popular WorldBox mods (Diplomacy Overhaul, Walls & Sieges, Fantasy Realms).\nFull credit to original mod authors: Lapis0x0, Rough_Sheriff42, algapriahmed7.",
+  "targetGameBuild": 719,
+  "UsePublicizedAssembly": true,
+  "iconPath": "icon.png",
+  "Dependencies": [],
+  "OptionalDependencies": [
+    "LAPIS0X0_DIPLOMACY_OVERHAUL",
+    "ROUGH_SHERIFF42_WALLS___SIEGES",
+    "ALGAPRIAHMED7_MEDIEVALFANTASYEXPANSION"
+  ],
+  "IncompatibleWith": [],
+  "tags": [
+    "Gameplay",
+    "Civilizations",
+    "Buildings"
+  ]
+}
