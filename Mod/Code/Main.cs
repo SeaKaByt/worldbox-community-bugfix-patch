@@ -23,12 +23,17 @@ namespace CommunityBugfixPatch
             int applied = 0;
             int skipped = 0;
 
-            if (TryInstall("BUG-001 (Orphan Dead-Kingdom Building Guard)", () => Patches.DeadKingdomBuildingPatch.Install(_harmony)))
+            if (TryInstall("BUG-001/003 (Orphan Dead-Kingdom Building Guard)", () => Patches.DeadKingdomBuildingPatch.Install(_harmony)))
                 applied++;
             else
                 skipped++;
 
             if (TryInstall("BUG-002 (Fantasy Realms Dead-Adventurer Roster Guard)", () => Patches.FantasyRealmsRosterPatch.Install(_harmony)))
+                applied++;
+            else
+                skipped++;
+
+            if (TryInstall("BUG-004/005 (Diplomacy Overhaul Dead-Clan & Bloc Plate Guard)", () => Patches.DiplomacyOverhaulPatch.Install(_harmony)))
                 applied++;
             else
                 skipped++;

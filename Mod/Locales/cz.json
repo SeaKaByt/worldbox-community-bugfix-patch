@@ -4,6 +4,8 @@
   "cbpatch_dead_kingdom_buildings Description": "在 ChunkObjectContainer.addBuilding 与 WildKingdomsManager.updateDirtyBuildings 执行前，自动将无王国或已销毁王国（kingdom == null / kingdom.data == null）的残留建筑移交给废墟（ruins）。消除红字报错弹窗，并保住《外交大修》的 sim_zones_buildings 与 wild_buildings_lazy 性能优化。",
   "cbpatch_fantasy_realms_roster": "BUG-002：《Fantasy Realms》阵亡冒险者名册守卫",
   "cbpatch_fantasy_realms_roster Description": "自动清理 AdventurerSystem.RosterOf(City) 缓存名册中刚阵亡/已销毁的角色，并为 GuildServicesSystem.GuildOf 提供空指针兜底，修复猎人公会巡逻与盗贼公会劫掠导致的城市公会服务中断。",
+  "cbpatch_diplomacy_overhaul": "BUG-004 & BUG-005：《外交大修》亡族支系与集团名牌空指针守卫",
+  "cbpatch_diplomacy_overhaul Description": "在支系恩怨复制阶段跳过已灭亡氏族（clan.data == null）的 Branches.Dirty 调用（BUG-004），并保护集团视图名牌 BlocMapView.PlateName 不因王国刚灭亡而抛出空指针（BUG-005）。",
   "cbpatch_diagnostics": "诊断与日志",
   "cbpatch_verbose_log": "详细修复日志",
   "cbpatch_verbose_log Description": "在 Player.log 中记录每一次修复拦截事件（关闭时仅记录前几次触发，避免刷屏）。"

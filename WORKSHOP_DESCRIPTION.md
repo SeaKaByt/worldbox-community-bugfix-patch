@@ -66,4 +66,12 @@ Huge thanks and full credit to the original mod authors for their incredible wor
 [*][b]Root Cause & Fix / 根因与修复[/b]: Vanilla `WildKingdomsManager.updateDirtyBuildings()` reads `b.kingdom.wild` without checking `b.kingdom != null`. Our `v0.1.1` Harmony `Prefix` safely rescues any live building with `kingdom == null || kingdom.data == null` to `ruins` before reading `kingdom.wild`, keeping `wild_buildings_lazy` active with zero crashes.
 原版 `WildKingdomsManager.updateDirtyBuildings()` 遍历建筑时直接读 `b.kingdom.wild` 而未判空。`v0.1.1` 新增 Harmony `Prefix`，在读取 `kingdom.wild` 前先将无王国/亡国残留建筑安全移交 `ruins`，保住《外交大修》的 `wild_buildings_lazy` 优化不再报错。
 [/list]
+
+[h3]4. [BUG-004 & BUG-005] Diplomacy Overhaul Dead-Clan Branch & Bloc Nameplate Crashes (v0.1.2)[/h3]
+[list]
+[*][b]BUG-004 (`议会 · 支系认定`)[/b]: In `Branches.Run()`, `Seed(created)` ran before `Expire()`, causing `Branches.Dirty` to read `pBranch.clan.id` on an extinct clan (`clan.data == null`). Fixed with a Harmony `Prefix` that safely skips `Branches.Dirty` for dead/disposed clans.
+修复《外交大修》`Branches.Run()` 中 `Seed` 早于 `Expire` 执行导致对已灭亡氏族调用 `Branches.Dirty` 触发空指针的问题。
+[*][b]BUG-005 (`界面显示 · 集团视图名牌`)[/b]: `BlocMapView.PlateName` read `pEntry.kingdom.data.name` without null-checking when a kingdom collapsed between map refreshes. Fixed with a Harmony `Prefix` that falls back cleanly to the bloc name.
+修复开启集团视图时因王国刚灭亡导致 `BlocMapView.PlateName` 读取空 `kingdom.data.name` 崩溃的问题。
+[/list]
 ```

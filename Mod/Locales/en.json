@@ -4,6 +4,8 @@
   "cbpatch_dead_kingdom_buildings Description": "Reassigns orphan buildings (kingdom == null or kingdom.data == null) to 'ruins' before ChunkObjectContainer.addBuilding and WildKingdomsManager.updateDirtyBuildings run. Prevents NullReferenceException popups and keeps Diplomacy Overhaul's sim_zones_buildings & wild_buildings_lazy optimizations active alongside Walls & Sieges.",
   "cbpatch_fantasy_realms_roster": "BUG-002: Fantasy Realms Dead-Adventurer Roster Guard",
   "cbpatch_fantasy_realms_roster Description": "Prunes recently deceased/disposed adventurers from AdventurerSystem.RosterOf(City) and guards GuildServicesSystem.GuildOf(Actor), preventing NullReferenceExceptions in Hunter Guild patrols and Thieves Guild heists.",
+  "cbpatch_diplomacy_overhaul": "BUG-004 & BUG-005: Diplomacy Overhaul Dead-Clan & Bloc Plate Guards",
+  "cbpatch_diplomacy_overhaul Description": "Skips Branches.Dirty on dead/disposed clans during branch memory seeding (BUG-004) and guards BlocMapView.PlateName when a bloc's kingdom was destroyed between refreshes (BUG-005).",
   "cbpatch_diagnostics": "Diagnostics",
   "cbpatch_verbose_log": "Verbose Rescue Logging",
   "cbpatch_verbose_log Description": "Logs every rescued orphan building or pruned dead adventurer entry to Player.log (when off, only the first few rescues are logged)."

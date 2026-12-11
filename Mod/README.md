@@ -24,6 +24,20 @@ Full credit and thanks go to the original mod authors for creating these awesome
 
 ## Detailed Technical Changelog
 
+### `v0.1.2`
+
+#### `BUG-004` — Dead-Clan `NullReferenceException` in `DiplomacyOverhaul.Branches.Dirty` (`议会 · 支系认定`)
+- **Symptom:** Red error popup (`[外交大修] 议会 · 支系认定 出错，已跳过，其余照常更新：System.NullReferenceException at CoreSystemObject.getID() <- DiplomacyOverhaul.Branches.Dirty <- Branches.Seed <- Branches.Run`).
+- **Root Cause:** In `Branches.Run(bool pFull)`, `Seed(created)` runs at line 145 *before* `Expire()` at line 154 cleans up branches of extinct clans from `_byId`. When a newly split branch copies memories with peer branches in the same kingdom, `Copy(o, b)` calls `Dirty(o, true)` on a peer branch whose `clan` has already died (`clan.data == null`), throwing `NullReferenceException` when `Dirty` accesses `pBranch.clan.id`.
+- **Fix (`DiplomacyOverhaulPatch.BranchesDirtyPrefix`):** Skips `Branches.Dirty` when `pBranch.clan == null || pBranch.clan.data == null || !pBranch.clan.isAlive()`, letting `Expire()` cleanly purge the extinct clan's branches immediately afterward.
+
+#### `BUG-005` — Destroyed-Kingdom `NullReferenceException` in `DiplomacyOverhaul.BlocMapView.PlateName` (`界面显示 · 集团视图名牌`)
+- **Symptom:** Red error popup (`[外交大修] 界面显示 · 集团视图名牌 出错，已跳过，其余照常更新：System.NullReferenceException at DiplomacyOverhaul.BlocMapView.PlateName <- Patch_BlocMapNameplates.Prefix`).
+- **Root Cause:** `BlocMapView.PlateName(Entry)` directly reads `pEntry.kingdom.data.name`. If a kingdom collapses between Bloc map refreshes, `pEntry.kingdom` or `pEntry.kingdom.data` is `null`.
+- **Fix (`DiplomacyOverhaulPatch.BlocPlateNamePrefix`):** Guards `PlateName` when `pEntry.kingdom?.data?.name == null`, returning `Blocs.Name(pEntry.bloc)` (or empty string) instead of crashing the nameplate pass.
+
+---
+
 ### `v0.1.1`
 
 #### `BUG-003` — Null-Kingdom Building Crash in `WildKingdomsManager.updateDirtyBuildings` (*Diplomacy Overhaul* `wild_buildings_lazy`)

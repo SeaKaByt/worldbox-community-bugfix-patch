@@ -11,6 +11,12 @@
       "Type": "SWITCH",
       "IconPath": "ui/Icons/iconKings",
       "BoolVal": true
+    },
+    {
+      "Id": "cbpatch_diplomacy_overhaul",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/iconClan",
+      "BoolVal": true
     }
   ],
   "cbpatch_diagnostics": [
