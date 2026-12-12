@@ -15,6 +15,7 @@ Full credit and thanks go to the original mod authors for creating these awesome
 1. **[外交大修 Diplomacy Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3817246294)** by **Lapis0x0**
 2. **[Walls & Sieges](https://steamcommunity.com/sharedfiles/filedetails/?id=3827596767)** by **Rough_Sheriff42**
 3. **[Fantasy Realms](https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002)** by **algapriahmed7**
+4. **[逐鹿 ZhuluRebuild](https://steamcommunity.com/sharedfiles/filedetails/?id=3830289509)** by **Zhulu Team**
 
 ### Source Code & AI Attribution
 - **GitHub Repository:** [SeaKaByt/worldbox-community-bugfix-patch](https://github.com/SeaKaByt/worldbox-community-bugfix-patch)
@@ -23,6 +24,15 @@ Full credit and thanks go to the original mod authors for creating these awesome
 ---
 
 ## Detailed Technical Changelog
+
+### `v0.1.3`
+
+#### `BUG-006` — `ArgumentException: Invalid city revenue input` in `ZhuluRebuild.Domain.CityRevenueSettlement.Calculate` (`按国系统 Treasury`)
+- **Symptom:** Red error popup (`[ZhuluRebuild ERROR] [YearDriver] ✗ 按国系统 Treasury [...] 异常: Invalid city revenue input — System.ArgumentException at ZhuluRebuild.Domain.CityRevenueSettlement.Calculate <- TreasuryManager.CaptureCityRevenue <- TreasuryManager.TickKingdom`), aborting that kingdom's annual treasury tick.
+- **Root Cause:** `CityRevenueSettlement.Calculate` enforces strict per-entry validation invariants (bounds on `AgeTaxPercent`, `EventTaxPercent`, `SteppeTaxPercent`, `CulturalTaxPercent`, `GovernancePercent`, `CollectionPercent <= Math.Max(0, PolicyPercent - GovernancePercent)`, `CityGovernance.Mode` enum range, non-NaN/Infinity, positive & unique `CityId`) and throws `ArgumentException` on any single out-of-range or duplicate entry.
+- **Fix (`ZhuluRebuildPatch.CalculatePrefix`):** Soft-detects `ZhuluRebuild.Domain.CityRevenueSettlement` and attaches a Harmony `Prefix` to `Calculate` that sanitizes/clamps every `CityEntry` in-place (deduplicating `CityId`, stripping null/invalid IDs, clamping percentages and enum modes to the exact expected invariants) and logs the exact sanitized field/value to `Player.log` for upstream diagnostics.
+
+---
 
 ### `v0.1.2`
 

@@ -38,6 +38,11 @@ namespace CommunityBugfixPatch
             else
                 skipped++;
 
+            if (TryInstall("BUG-006 (ZhuluRebuild CityRevenueSettlement Input Guard)", () => Patches.ZhuluRebuildPatch.Install(_harmony)))
+                applied++;
+            else
+                skipped++;
+
             LogInfo($"Loaded v{GetDeclaration().Version} — active patch modules: {applied}, skipped (target mod not active): {skipped}.");
         }
 

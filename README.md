@@ -45,4 +45,5 @@ worldbox-community-bugfix-patch/
 - **Lapis0x0** — [外交大修 Diplomacy Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3817246294)
 - **Rough_Sheriff42** — [Walls & Sieges](https://steamcommunity.com/sharedfiles/filedetails/?id=3827596767)
 - **algapriahmed7** — [Fantasy Realms](https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002)
+- **Zhulu Team** — [逐鹿 ZhuluRebuild](https://steamcommunity.com/sharedfiles/filedetails/?id=3830289509)
 - **Google Gemini (Antigravity)** — Root-cause log/IL forensics, Harmony runtime patch implementation, and bilingual technical documentation with **SeaKaByt**

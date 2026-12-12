@@ -29,6 +29,7 @@ Full credit and thanks go to the original mod authors! Upstream authors are warm
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3817246294][b]外交大修 Diplomacy Overhaul[/b][/url] — by [b]Lapis0x0[/b]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3827596767][b]Walls & Sieges[/b][/url] — by [b]Rough_Sheriff42[/b]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3851246002][b]Fantasy Realms[/b][/url] — by [b]algapriahmed7[/b]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3830289509][b]逐鹿 ZhuluRebuild[/b][/url] — by [b]Zhulu Team[/b]
 [/list]
 
 [hr][/hr]

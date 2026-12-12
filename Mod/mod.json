@@ -2,8 +2,8 @@
   "name": "Community Mod Bugfix & Compat Patch",
   "GUID": "seakabyt_community_bugfix_patch",
   "author": "SeaKaByt",
-  "version": "0.1.2",
-  "description": "Runtime Harmony bugfixes & cross-mod compatibility patches for popular WorldBox mods (Diplomacy Overhaul, Walls & Sieges, Fantasy Realms).\nFull credit to original mod authors: Lapis0x0, Rough_Sheriff42, algapriahmed7. Diagnosed & built with Google Gemini.",
+  "version": "0.1.3",
+  "description": "Runtime Harmony bugfixes & cross-mod compatibility patches for popular WorldBox mods (Diplomacy Overhaul, Walls & Sieges, Fantasy Realms, ZhuluRebuild).\nFull credit to original mod authors: Lapis0x0, Rough_Sheriff42, algapriahmed7, Zhulu Team. Diagnosed & built with Google Gemini.",
   "RepoUrl": "https://github.com/SeaKaByt/worldbox-community-bugfix-patch",
   "targetGameBuild": 719,
   "UsePublicizedAssembly": true,
@@ -12,7 +12,8 @@
   "OptionalDependencies": [
     "LAPIS0X0_DIPLOMACY_OVERHAUL",
     "ROUGH_SHERIFF42_WALLS___SIEGES",
-    "ALGAPRIAHMED7_MEDIEVALFANTASYEXPANSION"
+    "ALGAPRIAHMED7_MEDIEVALFANTASYEXPANSION",
+    "ZHULU_TEAM_ZHULUREBUILD"
   ],
   "IncompatibleWith": [],
   "ai_attribution": "ai_assisted",

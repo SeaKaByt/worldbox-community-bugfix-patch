@@ -6,6 +6,8 @@
   "cbpatch_fantasy_realms_roster Description": "Prunes recently deceased/disposed adventurers from AdventurerSystem.RosterOf(City) and guards GuildServicesSystem.GuildOf(Actor), preventing NullReferenceExceptions in Hunter Guild patrols and Thieves Guild heists.",
   "cbpatch_diplomacy_overhaul": "BUG-004 & BUG-005: Diplomacy Overhaul Dead-Clan & Bloc Plate Guards",
   "cbpatch_diplomacy_overhaul Description": "Skips Branches.Dirty on dead/disposed clans during branch memory seeding (BUG-004) and guards BlocMapView.PlateName when a bloc's kingdom was destroyed between refreshes (BUG-005).",
+  "cbpatch_zhulu_rebuild": "BUG-006: ZhuluRebuild Treasury Settlement Input Guard",
+  "cbpatch_zhulu_rebuild Description": "Sanitizes out-of-range, NaN, or duplicate CityEntry fields before ZhuluRebuild's CityRevenueSettlement.Calculate runs, preventing ArgumentException ('Invalid city revenue input') from aborting annual kingdom treasury ticks.",
   "cbpatch_diagnostics": "Diagnostics",
   "cbpatch_verbose_log": "Verbose Rescue Logging",
   "cbpatch_verbose_log Description": "Logs every rescued orphan building or pruned dead adventurer entry to Player.log (when off, only the first few rescues are logged)."

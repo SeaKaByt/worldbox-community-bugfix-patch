@@ -6,6 +6,8 @@
   "cbpatch_fantasy_realms_roster Description": "自動清理 AdventurerSystem.RosterOf(City) 快取名冊中剛陣亡/已銷毀的角色，並為 GuildServicesSystem.GuildOf 提供空指標保護，修復獵人公會巡邏與盜賊公會劫掠導致的城市公會服務中斷。",
   "cbpatch_diplomacy_overhaul": "BUG-004 & BUG-005：《外交大修》亡族支系與集團名牌空指標守衛",
   "cbpatch_diplomacy_overhaul Description": "在支系恩怨複製階段跳過已滅亡氏族（clan.data == null）的 Branches.Dirty 呼叫（BUG-004），並保護集團視圖名牌 BlocMapView.PlateName 不因王國剛滅亡而拋出空指標（BUG-005）。",
+  "cbpatch_zhulu_rebuild": "BUG-006：《逐鹿 ZhuluRebuild》國庫歲入輸入校驗守衛",
+  "cbpatch_zhulu_rebuild Description": "在 CityRevenueSettlement.Calculate 執行前自動清洗越界、NaN 或重複的 CityEntry 欄位，防止拋出 ArgumentException（Invalid city revenue input）中斷王國年度國庫結算。",
   "cbpatch_diagnostics": "診斷與日誌",
   "cbpatch_verbose_log": "詳細修復日誌",
   "cbpatch_verbose_log Description": "在 Player.log 中記錄每一次修復攔截事件（關閉時僅記錄前幾次觸發，避免洗版）。"

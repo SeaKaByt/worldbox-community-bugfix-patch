@@ -17,6 +17,12 @@
       "Type": "SWITCH",
       "IconPath": "ui/Icons/iconClan",
       "BoolVal": true
+    },
+    {
+      "Id": "cbpatch_zhulu_rebuild",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/iconGold",
+      "BoolVal": true
     }
   ],
   "cbpatch_diagnostics": [
